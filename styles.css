@@ -1,0 +1,206 @@
+@font-face {
+  font-family: "Spectral";
+  src: url("fonts/spectral-normal-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spectral";
+  src: url("fonts/spectral-normal-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spectral";
+  src: url("fonts/spectral-normal-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spectral";
+  src: url("fonts/spectral-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --ebony: #161310;
+  --board: #262119;
+  --ivory: #ede6d6;
+  --muted: #a89f8c;
+  --flag: #e0564a;
+  --hairline: #3a352c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ebony);
+  color: var(--ivory);
+  font-family: "Spectral", "Iowan Old Style", Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Masthead */
+
+.masthead-inner {
+  max-width: 71rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 2.75rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.mark {
+  font-size: 3.25rem;
+  line-height: 1;
+  color: var(--ivory);
+  transform: translateY(0.35rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.intro {
+  margin: 0.4rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+/* The board edge: one quiet 8-wide checker band, full bleed */
+
+.board-strip {
+  height: 1.75rem;
+  background:
+    repeating-conic-gradient(var(--board) 0% 25%, var(--ebony) 0% 50%)
+    0 0 / 3.5rem 1.75rem;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Cards on the board */
+
+.yard {
+  max-width: 71rem;
+  margin: 0 auto;
+  padding: 3.25rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
+  gap: 3rem 2.5rem;
+}
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--hairline);
+  background: var(--board);
+  outline-offset: 4px;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.card h2 {
+  margin: 1.1rem 1.4rem 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.card p {
+  margin: 0.45rem 1.4rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.card:hover {
+  border-color: var(--muted);
+}
+
+.card:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--flag);
+}
+
+/* Colophon */
+
+.colophon {
+  max-width: 71rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2.5rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.colophon p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.colophon a {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  font-size: 0.95rem;
+}
+
+.colophon a:hover {
+  text-decoration-color: var(--flag);
+}
+
+.colophon a:focus-visible {
+  outline: 2px solid var(--flag);
+  outline-offset: 4px;
+}
+
+@media (max-width: 40rem) {
+  .masthead-inner {
+    padding-top: 3rem;
+  }
+  .yard {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-top: 2.25rem;
+  }
+  .colophon {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
